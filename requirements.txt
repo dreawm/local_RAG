@@ -11,3 +11,7 @@ pymupdf4llm==2.3   # instala pymupdf 2.3 como dependencia
 
 # Paso 2 · Chunking
 langchain-text-splitters==1.2.0
+
+# Paso 3 · Embeddings
+torch==2.16.0
+sentence-transformers==6.3.0   # instala transformers 5.27.1

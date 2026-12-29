@@ -33,7 +33,7 @@ Convención de archivos de cada paso `NN`:
 - **Archivos**: `notebooks/02_chunking.ipynb` → `src/local_rag/chunking.py`, `docs/02-chunking.md`.
 
 ## Paso 3 · Mi primer embedding
-- [ ] **Objetivo**: cargar un modelo de embeddings de Hugging Face, pequeño y **multilingüe**.
+- [x] **Objetivo**: cargar un modelo de embeddings de Hugging Face, pequeño y **multilingüe**.
 - **Concepto**: qué es un embedding (coordenadas, no números que se suman), **dimensiones frente a parámetros** y tokenización dentro del modelo.
 - **Experimento**:
   - imprimir un vector y su dimensión;
@@ -41,56 +41,33 @@ Convención de archivos de cada paso `NN`:
   - comparar frases parecidas y distintas ("se admiten mascotas" frente a "check-out a las 11").
 - **Archivos**: `notebooks/03_primer_embedding.ipynb` → `src/local_rag/embeddings.py`, `docs/03-primer-embedding.md`.
 
-## Paso 4 · Similitud coseno a mano
-- [ ] **Objetivo**: implementar la similitud coseno con NumPy.
-- **Concepto**: producto punto, norma, **normalizar** vectores, por qué coseno y producto interno dan el mismo orden con vectores normalizados, y el ranking **top-k**.
+## Paso 4 · RAG de punta a punta
+- [ ] **Objetivo**: conectar la búsqueda con un LLM local y responder preguntas sobre la guía citando la fuente.
+- **Qué se hace**:
+  - **buscador mínimo**: embeber los chunks, similitud = producto punto (los vectores de e5 ya tienen norma 1) y top-k. Sin exploración larga: Carlos ya vio similitud y kNN en la maestría;
+  - **LLM local con LM Studio**: servidor en `localhost:1234` (API compatible con OpenAI), llamado por HTTP para ver el JSON que va y viene;
+  - **prompt aumentado**: instrucciones + chunks recuperados + pregunta, pidiendo que cite la sección.
+- **Preparación manual (la hace Carlos, para aprender)**:
+  1. Levantar el servidor de LM Studio (desde la interfaz o con `lms server start`).
+  2. Cargar `qwen3-4b-instruct-2507` con un contexto de 8192 tokens (`lms load qwen3-4b-instruct-2507 -c 8192`).
+  3. Comprobar que responde: `curl http://localhost:1234/v1/models` y una petición de prueba a `/v1/chat/completions`.
+  4. Añadir a `.env.example` las variables `LLM_BASE_URL` y `LLM_MODELO` (sin secretos: es un servidor local).
+- **Concepto**: los **dos modelos** de un RAG (embeddings para buscar, LLM para redactar), la ventana de contexto y cómo reduce RAG las alucinaciones.
 - **Experimento**:
-  - reproducir el ejemplo a mano de la guía (q, c1, c2 → 0.99 y 0.27);
-  - después, con embeddings reales, ordenar frases por parecido.
-- **Archivos**: `notebooks/04_similitud_coseno.ipynb` → `src/local_rag/search.py`, `docs/04-similitud-coseno.md`.
+  - la misma pregunta **sin** contexto y **con** contexto;
+  - el trade-off de **k**: con pocos chunks puede faltar la respuesta, y con muchos se añade ruido.
+- **Archivos**: `notebooks/04_rag.ipynb` → `src/local_rag/search.py` y `src/local_rag/generation.py`, `docs/04-rag.md`.
 
-## Paso 5 · Mi primer buscador
-- [ ] **Objetivo**: unir los pasos 1–4 en un buscador.
-- **Qué se hace**: embeber todos los chunks y guardar **vector + texto + metadatos** (archivo, página). Pregunta → top-k chunks.
-- **Concepto**: la fase de indexación (offline) frente a la de consulta (online); por qué hay que usar el **mismo modelo** en las dos.
-- **Experimento**: 5 preguntas sobre el PDF → ¿salen los chunks correctos? Guardar el índice en `indexes/` y volver a cargarlo.
-- **Archivos**: `notebooks/05_primer_buscador.ipynb` → `src/local_rag/index.py`, `docs/05-primer-buscador.md`.
+---
 
-## Paso 6 · Escala: k-means e IVF
-- [ ] **Objetivo**: entender cómo se busca rápido entre muchos vectores.
-- **Concepto**: búsqueda **exacta** (fuerza bruta) frente a **ANN con IVF**. Es el **k-means** de la maestría: los **centroides** son el promedio de cada partición, `nlist` es el nº de particiones y `nprobe` cuántas se escanean.
-- **Experimento**:
-  - crear muchos vectores (sintéticos o chunks repetidos);
-  - medir **tiempo** y **recall** frente a la búsqueda exacta para varios valores de `nprobe`;
-  - dibujar la curva **recall ↔ velocidad**.
+## Opcionales (para después)
+Cada uno parte del RAG del paso 4 y cambia una sola pieza.
 
-  Antes, programar un k-means mínimo a mano para ver cómo se mueven los centroides.
-- **Archivos**: `notebooks/06_kmeans_ivf.ipynb` (FAISS: `IndexFlatIP` frente a `IndexIVFFlat`), `docs/06-kmeans-ivf.md`.
-
-## Paso 7 · La G de RAG: el LLM
-- [ ] **Objetivo**: generar la respuesta.
-- **Qué se hace**: construir el **prompt aumentado** (instrucciones + chunks recuperados + pregunta), llamar a un LLM (local o por API, a decidir) y pedir que **cite la fuente**.
-- **Concepto**: los **dos modelos** de un RAG (embeddings para buscar, LLM para redactar); la ventana de contexto; cómo reduce RAG las alucinaciones.
-- **Experimento**: misma pregunta **sin** contexto y **con** contexto → comparar las respuestas.
-- **Archivos**: `notebooks/07_generacion.ipynb` → `src/local_rag/generation.py`, `docs/07-generacion.md`.
-
-## Paso 8 · Comparar modelos de embeddings
-- [ ] **Objetivo**: ver por qué hay tantos modelos.
-- **Concepto**: idioma (multilingüe frente a solo inglés), dimensiones, longitud máxima, tamaño y velocidad; el ranking **MTEB**.
-- **Experimento**: 2 o 3 modelos sobre los mismos chunks y las mismas preguntas en español → aciertos en el top-k, tiempo y tamaño del índice.
-- **Archivos**: `notebooks/08_comparar_modelos.ipynb`, `docs/08-comparar-modelos.md`.
-
-## Paso 9 · Keyword, vector e híbrido
-- [ ] **Objetivo**: añadir búsqueda por palabras clave y fusionarla.
-- **Concepto**: **BM25** (term frequency, IDF y normalización por longitud), cuándo gana la búsqueda por palabras (códigos, nombres) y cuándo la vectorial (sinónimos), y la fusión con **RRF**.
-- **Experimento**: preguntas que fallan con un método y aciertan con el otro (como *"clases"* frente a *"curso"* del curso de Azure) → híbrido.
-- **Archivos**: `notebooks/09_hibrido.ipynb` → `src/local_rag/search.py` (ampliado), `docs/09-hibrido.md`.
-
-## Paso 10 · ¿Funciona bien?
-- [ ] **Objetivo**: evaluar el sistema.
-- **Qué se hace**: un pequeño conjunto de preguntas con su respuesta o chunk esperado → *recall@k* del retrieval y revisión de las respuestas.
-- **Experimento**: identificar qué falla (¿chunking, modelo, top-k, prompt?) y probar una mejora.
-- **Archivos**: `notebooks/10_evaluacion.ipynb`, el script final del pipeline completo y `docs/10-evaluacion.md`.
+- [ ] **Índice persistente**: guardar vectores + texto + metadatos en `indexes/` y volver a cargarlos (indexación offline frente a consulta online).
+- [ ] **Escala: k-means e IVF** con FAISS (`IndexFlatIP` frente a `IndexIVFFlat`): tiempo y recall según `nprobe`. Ya visto en la maestría.
+- [ ] **Comparar modelos de embeddings**: `multilingual-e5-small` frente a `nomic-embed-text-v1.5` (LM Studio) y `bge-m3`. Aciertos en el top-k con preguntas en español.
+- [ ] **Keyword, vector e híbrido**: TF-IDF y **BM25** (*stopwords*, TF, IDF), cuándo gana cada búsqueda (por ejemplo, `MiradorPuerto_5G` o `112`) y la fusión con **RRF**. Conecta con `search_text` del curso de Azure.
+- [ ] **Evaluación**: preguntas con su chunk esperado → *recall@k*, y averiguar qué falla (¿chunking, modelo, k o prompt?). Script final del pipeline.
 
 ---
 

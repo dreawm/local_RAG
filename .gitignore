@@ -1,0 +1,29 @@
+# Entorno conda del proyecto (conda create --prefix ./.venv)
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secretos (las claves van en .env; se versiona .env.example)
+.env
+
+# Datos e índices generados (se pueden recrear ejecutando los notebooks)
+data/processed/
+indexes/
+*.faiss
+*.npy
+*.npz
+
+# Cachés locales (los modelos de Hugging Face viven en ~/.cache/huggingface)
+.cache/
+
+# macOS
+.DS_Store
+
+# Información personal
+CLAUDE.md

@@ -10,7 +10,7 @@ Convención de archivos de cada paso `NN`:
 ---
 
 ## Paso 0 · Preparar el entorno
-- [ ] **Objetivo**: dejar el proyecto listo para trabajar.
+- [x] **Objetivo**: dejar el proyecto listo para trabajar.
 - **Qué se hace**:
   - crear la estructura `notebooks/`, `src/local_rag/` (con `__init__.py`), `data/raw/` y `docs/`;
   - activar el `.venv` (Python 3.11) e instalar Jupyter e `ipykernel`;

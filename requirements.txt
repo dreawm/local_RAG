@@ -1,0 +1,10 @@
+# Dependencias directas del proyecto (versiones comprobadas el 2026-12-29).
+# Instalar con: python -m pip install -r requirements.txt && python -m pip install -e .
+
+# Paso 0 · Entorno
+jupyterlab==4.7.0
+ipykernel==7.4.0
+
+# Paso 1 · Leer un documento
+pypdf==7.4.2
+pymupdf4llm==2.3   # instala pymupdf 2.3 como dependencia

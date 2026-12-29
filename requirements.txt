@@ -8,3 +8,6 @@ ipykernel==7.4.0
 # Paso 1 · Leer un documento
 pypdf==7.4.2
 pymupdf4llm==2.3   # instala pymupdf 2.3 como dependencia
+
+# Paso 2 · Chunking
+langchain-text-splitters==1.2.0

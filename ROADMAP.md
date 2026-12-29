@@ -21,13 +21,13 @@ Convención de archivos de cada paso `NN`:
 - **Archivos**: `notebooks/00_entorno.ipynb`, `pyproject.toml`, `requirements.txt`, `docs/00-entorno.md`.
 
 ## Paso 1 · Leer un documento
-- [ ] **Objetivo**: pasar un PDF de prueba a **texto** y a **Markdown**.
+- [x] **Objetivo**: pasar un PDF de prueba a **texto** y a **Markdown**.
 - **Concepto**: *parsing*. Por qué conviene conservar títulos, listas y tablas (estructura).
 - **Experimento**: comparar el texto plano con el Markdown del mismo PDF. ¿Qué se pierde y qué se conserva?
 - **Archivos**: `notebooks/01_leer_documento.ipynb` → `src/local_rag/loaders.py`, `docs/01-leer-documento.md`.
 
 ## Paso 2 · Chunking a mano
-- [ ] **Objetivo**: partir el texto en chunks.
+- [x] **Objetivo**: partir el texto en chunks.
 - **Concepto**: tamaño de chunk (en caracteres y en tokens), **overlap**, partir por tamaño frente a partir por secciones de Markdown, y el trade-off de chunks pequeños frente a grandes.
 - **Experimento**: el mismo documento con 2 o 3 configuraciones (tamaño y overlap) → nº de chunks, longitud media y ejemplos de cortes buenos y malos.
 - **Archivos**: `notebooks/02_chunking.ipynb` → `src/local_rag/chunking.py`, `docs/02-chunking.md`.

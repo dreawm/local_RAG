@@ -42,7 +42,7 @@ Convención de archivos de cada paso `NN`:
 - **Archivos**: `notebooks/03_primer_embedding.ipynb` → `src/local_rag/embeddings.py`, `docs/03-primer-embedding.md`.
 
 ## Paso 4 · RAG de punta a punta
-- [ ] **Objetivo**: conectar la búsqueda con un LLM local y responder preguntas sobre la guía citando la fuente.
+- [x] **Objetivo**: conectar la búsqueda con un LLM local y responder preguntas sobre la guía citando la fuente.
 - **Qué se hace**:
   - **buscador mínimo**: embeber los chunks, similitud = producto punto (los vectores de e5 ya tienen norma 1) y top-k. Sin exploración larga: Carlos ya vio similitud y kNN en la maestría;
   - **LLM local con LM Studio**: servidor en `localhost:1234` (API compatible con OpenAI), llamado por HTTP para ver el JSON que va y viene;

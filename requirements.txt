@@ -15,3 +15,7 @@ langchain-text-splitters==1.2.0
 # Paso 3 · Embeddings
 torch==2.16.0
 sentence-transformers==6.3.0   # instala transformers 5.27.1
+
+# Paso 4 · RAG (LLM local en LM Studio, por HTTP)
+httpx==0.29.0
+python-dotenv==1.2.5
